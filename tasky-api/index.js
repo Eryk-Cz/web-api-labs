@@ -6,6 +6,7 @@ import './db';
 import cors from 'cors';
 //... other imports
 import usersRouter from './api/users';
+import authenticate from './authenticate';
 
 
 
@@ -38,6 +39,8 @@ app.use('/api/tasks', tasksRouter);
 
 //Users router
 app.use('/api/users', usersRouter);
+
+app.use('/api/tasks', authenticate, tasksRouter);
 
 
 app.listen(port, () => {
