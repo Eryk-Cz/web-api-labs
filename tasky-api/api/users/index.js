@@ -23,7 +23,11 @@ router.post('/', asyncHandler(async (req, res) => {
         } else {
             await authenticateUser(req, res);
         }
-    } catch (error) {
+        } catch (error) {
+        // MongoDB error 11000 means the username is already taken
+        if (error.code === 11000) {
+            return res.status(409).json({ success: false, msg: 'Username already exists.' });
+        }
         // Log the error and return a generic error message
         console.error(error);
         res.status(500).json({ success: false, msg: 'Internal server error.' });
