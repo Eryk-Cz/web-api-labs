@@ -7,6 +7,8 @@ import cors from 'cors';
 //... other imports
 import usersRouter from './api/users';
 import authenticate from './authenticate';
+//My Addition
+import teamsRouter from './api/teams';
 
 
 
@@ -47,3 +49,5 @@ app.listen(port, () => {
 
 app.use(errHandler);
 
+//My Addition
+app.use('/api/teams', authenticate, teamsRouter);
