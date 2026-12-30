@@ -9,4 +9,18 @@ router.get('/', async (req, res) => {
   res.status(200).json(teams);
 });
 
+//This function creates a team
+router.post('/', async (req, res) => {
+  const { name, typeOfTeam, employees } = req.body;
+  const team = await Team.create({ name, typeOfTeam, employees, userId: req.user._id });
+  res.status(201).json(team);
+});
+
+//This deletes the team
+router.delete('/:id', async (req, res) => {
+  const result = await Team.deleteOne({ _id: req.params.id, userId: req.user._id });
+  if (!result.deletedCount) return res.status(404).json({ code: 404, msg: 'Unable to find Team' });
+  res.status(204).end();
+});
+
 export default router;
