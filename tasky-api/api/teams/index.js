@@ -23,4 +23,16 @@ router.delete('/:id', async (req, res) => {
   res.status(204).end();
 });
 
+//This updates the team
+router.put('/:id', async (req, res) => {
+  const { name, typeOfTeam, employees } = req.body;
+  const team = await Team.findOneAndUpdate(
+    { _id: req.params.id, userId: req.user._id },
+    { name, typeOfTeam, employees },
+    { returnDocument: 'after', runValidators: true }
+  );
+  if (!team) return res.status(404).json({ code: 404, msg: 'Unable to find Team' });
+  res.status(200).json(team);
+});
+
 export default router;
