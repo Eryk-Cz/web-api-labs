@@ -1,7 +1,7 @@
 const Task = (props) => {
     
-    const priorityStyles = {
-        Low: {
+    const typeStyles = {
+        'Art Design': {
             backgroundColor: 'darkgreen',
             color: 'white',
             padding: '5px 10px',
@@ -10,16 +10,16 @@ const Task = (props) => {
             fontWeight: 'bold',
         },
 
-        Medium: {
-            backgroundColor: 'yellow',
+        'Level Design': {
+            backgroundColor: 'darkorange',
             color: 'white',
-            padding: '2px 10px',
-            borderRadius: '2px',
+            padding: '5px 10px',
+            borderRadius: '5px',
             display: 'inline-block',
             fontWeight: 'bold',
         },
 
-        High: {
+        'Game Design': {
             backgroundColor: 'red',
             color: 'white',
             padding: '5px 10px',
@@ -30,14 +30,18 @@ const Task = (props) => {
     };
 
     return (
-        <div className="card" style={{backgroundColor: props.done ? 'lightgrey' : '#5bb4c4'}}>
-        <p className="title">{props.title}</p>
-        <p>Due: {props.deadline}</p>
-        <p>{props.children}</p>
-        <p className="description">{props.description}</p>
-        <p className="priority" style={priorityStyles[props.priority] || {}}>{props.priority}</p>
-        <button onClick={props.markDone} className="doneButton">Done</button>
-        <button className="deleteButton" onClick={props.deleteTask}> Delete </button>
+        <div className="card" style={{backgroundColor: '#5bb4c4'}}>
+        <p className="title">{props.name}</p>
+        <p className="priority" style={typeStyles[props.typeOfTeam] || {}}>
+            {props.typeOfTeam}
+        </p>
+        {props.employees.map((employee) => (
+            <p className="description" key={employee.employeeNum} style={{ margin: 0 }}>
+                {employee.firstName} {employee.lastName}
+            </p>
+        ))}
+        <button onClick={props.editTeam} className="doneButton">Edit</button>
+        <button className="deleteButton" onClick={props.deleteTeam}> Delete </button>
 
         </div>
     )
