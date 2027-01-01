@@ -1,17 +1,17 @@
-export const getTasks = async () => {
-    const response = await fetch(
-        `http://localhost:8080/api/tasks`, {
+export const getTeams = async () => {
+    const res = await fetch(
+        `http://localhost:8080/api/teams`, {
             headers: {
                 'Authorization': window.localStorage.getItem('token')
             }
         }
     )
-    return response.json();
+    return res.json();
 };
 
-export const addTask = async(data) => {
+export const addTeam = async (data) => {
     const res = await fetch(
-        `http://localhost:8080/api/tasks`,
+        `http://localhost:8080/api/teams`,
         {
             method: 'POST',
             headers: {
@@ -21,12 +21,12 @@ export const addTask = async(data) => {
             body: JSON.stringify(data)
         }
     )
-        return res.json();
+    return res.json();
 };
 
-export const deleteTask = async (id) => {
-    const res =  fetch(
-        `http://localhost:8080/api/tasks/${id}`,
+export const deleteTeam = async (id) => {
+    const res = await fetch(
+        `http://localhost:8080/api/teams/${id}`,
         {
             method: 'DELETE',
             headers: {
@@ -37,9 +37,9 @@ export const deleteTask = async (id) => {
     return res;
 };
 
-export const updateTask = async (data) => {
+export const updateTeam = async (id, data) => {
     const res = await fetch(
-        `http://localhost:8080/api/tasks/${data._id}`,
+        `http://localhost:8080/api/teams/${id}`,
         {
             method: 'PUT',
             headers: {
@@ -49,7 +49,7 @@ export const updateTask = async (data) => {
             body: JSON.stringify(data)
         }
     )
-        return res.json();
+    return res.json();
 };
 
 export const login = async (username, password) => {
