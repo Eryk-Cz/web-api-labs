@@ -4,30 +4,22 @@ const AddTaskForm = (props) => {
     <div>
     <form onSubmit={props.submit}>
         <label>
-            Task title:
-        <input type="text" name="title" required onChange={(event) => props.change(event)} />
-        </label>
-    <br />
-        <label>
-            Due date:
-        <input type="date" name="deadline" required onChange={(event) => props.change(event)} />
-        </label>
-    <br />
-        <label>
-            Details:
-        <input type="text" name="description" onChange={(event) => props.change(event)} />
+            Team Name:
+            <input type ="text" name="name" required value={props.name} onChange={(event) => props.change(event)}/>
         </label>
 
         <label>
-        Priority:
+        Type Of Team:
         <select 
-            name="priority" 
-            value={props.priority}
+            name="typeOfTeam"
+            required 
+            value={props.typeOfTeam}
             onChange={(event) => props.change(event)}>    
            
-            <option value="Low">Low</option>
-            <option value="Medium">Medium</option>
-            <option value="High">High</option>
+            <option value="">Choose a type</option>
+            <option value="Art Design">Art Design</option>
+            <option value="Level Design">Level Design</option>
+            <option value="Game Design">Game Design</option>
         </select>
     </label>
 
