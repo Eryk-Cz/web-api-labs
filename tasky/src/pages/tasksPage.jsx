@@ -1,59 +1,60 @@
 import Task from '../components/Task';
 import AddTaskForm from '../components/Form';
 import { useState, useEffect } from 'react';
-import { getTasks, addTask, deleteTask, updateTask } from "../api/tasky-api";
+import { getTeams, addTeam, deleteTeam, updateTeam } from "../api/tasky-api";
 import Grid from '@mui/material/Grid';
 import Container from '@mui/material/Container';
 
 function TasksPage() {
 
-  const [taskState, setTaskState] = useState({ tasks: [] });
+  const [teamState, setTeamState] = useState({ teams: [] });
 
   useEffect(() => {
-    getTasks().then(tasks => {
-      setTaskState({ tasks: tasks });
+    getTeams().then(teams => {
+      setTeamState({ teams: teams });
     });
   }, []);
 
   const [formState, setFormState] = useState({
-    title: "",
-    description: "",
-    deadline: "",
-    priority: "Low"
+    name: "",
+    typeOfTeam: ""
   });
 
-  //console.log(formState);
+  // The id of the team being edited, or null when adding a new one
+  const [editingId, setEditingId] = useState(null);
 
-  const doneHandler = (taskIndex) => {
-    const tasks = [...taskState.tasks];
-    tasks[taskIndex].done = !tasks[taskIndex].done;
-    updateTask(tasks[taskIndex]);
-    setTaskState({ tasks });
+  //My Addition
+  const [filter, setFilter] = useState("");
+
+  const resetForm = () => {
+    setEditingId(null);
+    setFormState({ name: "", typeOfTeam: "" });
   }
 
-  const deleteHandler = (taskIndex) => {
-    const tasks = [...taskState.tasks];
-    const id = tasks[taskIndex]._id;
-    tasks.splice(taskIndex, 1);
-    deleteTask(id);
-    setTaskState({ tasks });
+  const editHandler = (teamIndex) => {
+    const team = teamState.teams[teamIndex];
+    setEditingId(team._id);
+    setFormState({ name: team.name, typeOfTeam: team.typeOfTeam });
+  }
+
+  const deleteHandler = (teamIndex) => {
+    const teams = [...teamState.teams];
+    const id = teams[teamIndex]._id;
+    teams.splice(teamIndex, 1);
+    deleteTeam(id);
+    setTeamState({ teams });
+    if (id === editingId) resetForm();
   }
 
   const formChangeHandler = (event) => {
     let form = { ...formState };
 
     switch (event.target.name) {
-      case "title":
-        form.title = event.target.value;
+      case "name":
+        form.name = event.target.value;
         break;
-      case "description":
-        form.description = event.target.value;
-        break;
-      case "deadline":
-        form.deadline = event.target.value;
-        break;
-      case "priority":
-        form.priority = event.target.value;
+      case "typeOfTeam":
+        form.typeOfTeam = event.target.value;
         break;
       default:
         form = formState;
@@ -63,16 +64,39 @@ function TasksPage() {
 
   const formSubmitHandler = async (event) => {
     event.preventDefault();
-    const tasks = taskState.tasks ? [...taskState.tasks] : [];
+    const teams = [...teamState.teams];
     const form = { ...formState };
-    const newTask = await addTask(form);
-    tasks.push(newTask);
-    setTaskState({ tasks });
+
+    if (editingId) {
+      const updatedTeam = await updateTeam(editingId, form);
+      const index = teams.findIndex(team => team._id === editingId);
+      teams[index] = updatedTeam;
+    } else {
+      const newTeam = await addTeam(form);
+      teams.push(newTeam);
+    }
+
+    setTeamState({ teams });
+    resetForm();
   }
 
   return (
+
+    
+    
     <>
-      {/* Task Card Grid */}
+        <Container maxWidth="xs">
+        <label>
+        Filter by type:
+        <select value={filter} onChange={(event) => setFilter(event.target.value)}>
+            <option value="">All teams</option>
+            <option value="Art Design">Art Design</option>
+            <option value="Level Design">Level Design</option>
+            <option value="Game Design">Game Design</option>
+        </select>
+        </label>
+      </Container>
+      {/* Team Card Grid */}
       <Container maxWidth="md" component="main">
         <Grid
           container
@@ -81,23 +105,23 @@ function TasksPage() {
             justifyContent: "center"
           }}
         >
-          {taskState.tasks.map((task, index) => (
+          {teamState.teams.map((team, index) => (
+            (filter === "" || team.typeOfTeam === filter) && (
             <Task
-              title={task.title}
-              description={task.description}
-              deadline={task.deadline}
-              done={task.done}
-              priority={task.priority}
-              key={task._id}
-              markDone={() => doneHandler(index)}
-              deleteTask={() => deleteHandler(index)}
+              key={team._id}
+              name={team.name}
+              typeOfTeam={team.typeOfTeam}
+              employees={team.employees}
+              editTeam={() => editHandler(index)}
+              deleteTeam={() => deleteHandler(index)}
             />
+            )
           ))}
         </Grid>
       </Container>
-      {/* End Task Card Grid */}
+      {/* End Team Card Grid */}
 
-      {/* Footer - Add Task Form */}
+      {/* Footer - Team Form */}
       <Container
         component="footer"
         sx={{
@@ -112,6 +136,9 @@ function TasksPage() {
           <AddTaskForm
             submit={formSubmitHandler}
             change={formChangeHandler}
+            name={formState.name}
+            typeOfTeam={formState.typeOfTeam}
+            editing={editingId !== null}
           />
         </Grid>
       </Container>
