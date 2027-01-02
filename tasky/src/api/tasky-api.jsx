@@ -73,3 +73,14 @@ export const signup = async (username, password) => {
     });
     return response.json();
 };
+
+export const getTeam = async (id) => {
+    const res = await fetch(
+        `http://localhost:8080/api/teams/${id}`, {
+            headers: {
+                'Authorization': window.localStorage.getItem('token')
+            }
+        }
+    )
+    return res.json();
+};

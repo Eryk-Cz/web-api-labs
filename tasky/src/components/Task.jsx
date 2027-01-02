@@ -1,3 +1,5 @@
+import { Link } from "react-router";
+
 const Task = (props) => {
     
     const typeStyles = {
@@ -31,7 +33,9 @@ const Task = (props) => {
 
     return (
         <div className="card" style={{backgroundColor: '#5bb4c4'}}>
-        <p className="title">{props.name}</p>
+        <p className="title">
+            <Link to={`/tasks/${props.id}`} style={{ color: 'white' }}>{props.name}</Link>
+        </p>
         <p className="priority" style={typeStyles[props.typeOfTeam] || {}}>
             {props.typeOfTeam}
         </p>

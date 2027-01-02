@@ -11,6 +11,7 @@ import Container from '@mui/material/Container';
 import './App.css';
 import Typography from '@mui/material/Typography';
 import Header from "./components/SiteHeader";
+import TeamDetailsPage from "./pages/teamDetailsPage";
 
 const App = () => {
   return (
@@ -43,8 +44,9 @@ const App = () => {
           <Route path="/profile" element={< ProfilePage />} />
           <Route element={<ProtectedRoutes />}>
             <Route path="/tasks" element={< TasksPage />} />
+            <Route path="/tasks/:id" element={< TeamDetailsPage />} />
           </Route>
-          <Route path="*" element={<Navigate to="/" />} />
+          <Route path="*" element={<Navigate to="/" />} /> 
         </Routes>
       </AuthContextProvider>
     </BrowserRouter>

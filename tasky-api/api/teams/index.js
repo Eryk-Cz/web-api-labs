@@ -10,11 +10,11 @@ router.get('/', async (req, res) => {
 });
 
 
-//Gets on of the users that are logged in teams
+//Gets one of the logged in users teams
 router.get('/:id', async (req, res) => {
     const team = await Team.findOne({ _id: req.params.id, userId: req.user._id});
+    if (!team) return res.status(404).json({ code: 404, msg: 'Unable to find Team' });
     res.status(200).json(team);
-
 });
 
 //This function creates a team

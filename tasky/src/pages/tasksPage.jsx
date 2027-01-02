@@ -109,6 +109,7 @@ function TasksPage() {
             (filter === "" || team.typeOfTeam === filter) && (
             <Task
               key={team._id}
+              id={team._id}
               name={team.name}
               typeOfTeam={team.typeOfTeam}
               employees={team.employees}
