@@ -9,6 +9,14 @@ router.get('/', async (req, res) => {
   res.status(200).json(teams);
 });
 
+
+//Gets on of the users that are logged in teams
+router.get('/:id', async (req, res) => {
+    const team = await Team.findOne({ _id: req.params.id, userId: req.user._id});
+    res.status(200).json(team);
+
+});
+
 //This function creates a team
 router.post('/', async (req, res) => {
   const { name, typeOfTeam, employees } = req.body;
